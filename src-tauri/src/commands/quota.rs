@@ -522,7 +522,10 @@ pub async fn fetch_codex_quota() -> Result<Vec<crate::types::CodexQuotaResult>, 
 
                         let credits = &body["credits"];
                         let has_credits = credits["has_credits"].as_bool().unwrap_or(false);
-                        let credits_balance = credits["balance"].as_f64();
+                        let credits_balance = match &credits["balance"] {
+                            serde_json::Value::String(text) => text.parse().ok(),
+                            value => value.as_f64(),
+                        };
                         let credits_unlimited = credits["unlimited"].as_bool().unwrap_or(false);
 
                         crate::types::CodexQuotaResult {
