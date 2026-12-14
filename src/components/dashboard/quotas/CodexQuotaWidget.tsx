@@ -252,7 +252,7 @@ export function CodexQuotaWidget(props: CodexQuotaWidgetProps) {
                         <span class="text-sm font-bold text-green-600 dark:text-green-400">
                           {account.creditsUnlimited
                             ? t("dashboard.quota.unlimited")
-                            : account.creditsBalance !== undefined
+                            : typeof account.creditsBalance === "number"
                               ? `$${account.creditsBalance.toFixed(2)}`
                               : t("dashboard.quota.notAvailable")}
                         </span>

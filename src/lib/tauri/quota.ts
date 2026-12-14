@@ -17,7 +17,7 @@ export interface AntigravityQuotaResult {
 
 export interface CodexQuotaResult {
   accountEmail: string;
-  creditsBalance?: number;
+  creditsBalance: number | null;
   creditsUnlimited: boolean;
   error?: string;
   fetchedAt: string;
